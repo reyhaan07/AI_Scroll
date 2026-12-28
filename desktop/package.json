@@ -1,0 +1,72 @@
+{
+  "name": "ai-scroll",
+  "productName": "AI Scroll",
+  "version": "0.1.0",
+  "description": "Scroll and zoom any app with your hands, using a webcam",
+  "author": "Reyhaan",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "web": "npm --prefix ../web run build",
+    "start": "npm run web && electron .",
+    "dist": "npm run web && electron-builder --publish never"
+  },
+  "build": {
+    "appId": "com.reyhaan07.aiscroll",
+    "productName": "AI Scroll",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../web/dist",
+        "to": "web"
+      }
+    ],
+    "artifactName": "AI-Scroll-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.utilities",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "extendInfo": {
+        "NSCameraUsageDescription": "AI Scroll watches your hands to scroll and zoom. Video never leaves this computer."
+      }
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility"
+    }
+  },
+  "dependencies": {
+    "koffi": "^3.5.1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
