@@ -29,7 +29,7 @@ By default the page follows your hand, as on a phone: hand up moves down the pag
 
 ## Get the apps
 
-Every push builds them. Open the latest run under **Actions**, then **Build**, and download `windows`, `mac`, `linux` or `android`.
+Every pull request and every change to `main` builds them. Open the latest run under **Actions**, then **Build**, and download `windows`, `mac`, `linux` or `android`.
 
 The apps are not signed with a paid certificate yet, so the first start shows a warning:
 - **Windows:** choose *More info*, then *Run anyway*.
