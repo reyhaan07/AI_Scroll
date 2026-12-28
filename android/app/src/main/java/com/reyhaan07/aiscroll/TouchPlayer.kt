@@ -4,7 +4,10 @@ import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.accessibilityservice.GestureDescription.StrokeDescription
 import android.graphics.Path
+import android.graphics.Point
+import android.hardware.display.DisplayManager
 import android.os.SystemClock
+import android.view.Display
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.min
@@ -26,10 +29,12 @@ class TouchPlayer(private val service: AccessibilityService) {
     private var stop = false
     private var idleSince = 0L
 
-    private val metrics get() = service.resources.displayMetrics
-    private val density get() = metrics.density
-    private val width get() = metrics.widthPixels.toFloat()
-    private val height get() = metrics.heightPixels.toFloat()
+    // Touches are placed on the whole screen, so its size must include the system bars.
+    private val display = service.getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY)
+    private val size = Point()
+    private val density get() = service.resources.displayMetrics.density
+    private val width get() = size.x.toFloat()
+    private val height get() = size.y.toFloat()
 
     fun move(scrollDp: Double, zoomLog: Double) {
         scroll += scrollDp * density
@@ -53,6 +58,8 @@ class TouchPlayer(private val service: AccessibilityService) {
 
     private fun pump() {
         if (busy) return
+        @Suppress("DEPRECATION") // the replacement needs Android 11
+        display.getRealSize(size)
         val now = SystemClock.uptimeMillis()
         when {
             stop -> {
