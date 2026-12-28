@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/app_name"
+            android:textColor="@color/ink"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+        <Button android:id="@+id/how" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/how" android:textAllCaps="false" />
+        <Button android:id="@+id/settings" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/settings" android:textAllCaps="false" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_weight="5">
+        <com.reyhaan07.aiscroll.SkeletonView android:id="@+id/skeleton" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <TextView
+            android:id="@+id/intro"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="@string/intro"
+            android:textColor="@color/paper"
+            android:textSize="16sp" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp">
+        <Switch android:id="@+id/control" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="16dp" android:text="@string/control" android:textColor="@color/ink" android:textSize="16sp" />
+        <Button android:id="@+id/start" android:layout_width="wrap_content" android:layout_height="52dp" android:backgroundTint="@color/hot" android:text="@string/start" android:textAllCaps="false" android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <com.reyhaan07.aiscroll.PracticeView
+        android:id="@+id/practice"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5" />
+</LinearLayout>
