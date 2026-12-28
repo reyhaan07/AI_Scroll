@@ -35,33 +35,44 @@ class AppTest {
         while (Hub.touch == null && SystemClock.uptimeMillis() < until) SystemClock.sleep(200)
         val player = onMain { Hub.touch!!.player }
         val page = practice()
-        fun pump(ms: Long) {
-            val end = SystemClock.uptimeMillis() + ms
-            while (SystemClock.uptimeMillis() < end) {
+        // Emulators can be slow, so wait for the page to start moving and then to stand still.
+        fun settle() {
+            fun now() = page.metres to page.zoom
+            val start = now()
+            val limit = SystemClock.uptimeMillis() + 40000
+            var last = start
+            var since = SystemClock.uptimeMillis()
+            while (SystemClock.uptimeMillis() < limit) {
                 onMain { player.move(0.0, 0.0) }
                 SystemClock.sleep(16)
+                if (now() != last) {
+                    last = now()
+                    since = SystemClock.uptimeMillis()
+                }
+                if (last != start && SystemClock.uptimeMillis() - since > 1500) return
             }
         }
+        test.waitForIdleSync()
         // The practice page only sees real touch events here, as any other app would.
         onMain { player.move(600.0, 0.0) }
-        pump(2500)
+        settle()
         val scrolled = page.metres
         assertTrue("scrolled to $scrolled", scrolled > 300 && scrolled < 700)
 
         onMain { player.fling(1500.0) }
-        pump(3000)
+        settle()
         val slow = page.metres - scrolled
         onMain { player.fling(5000.0) }
-        pump(4000)
+        settle()
         val fast = page.metres - scrolled - slow
         assertTrue("slow flick $slow, fast flick $fast", slow > 100 && fast > slow * 2)
 
         onMain { player.move(0.0, 0.7) }
-        pump(2000)
+        settle()
         val zoomed = page.zoom
         assertTrue("zoomed in to $zoomed", zoomed > 1.4)
         onMain { player.move(0.0, -0.7) }
-        pump(2000)
+        settle()
         assertTrue("zoomed out to ${page.zoom}", page.zoom < zoomed * 0.75)
     }
 
