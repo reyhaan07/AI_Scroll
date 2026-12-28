@@ -13,11 +13,10 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        // Phones only need these. x86_64 is for the emulator, so it is left out of release builds.
+        // MediaPipe has no x86 version. Recent x86 emulators can run the ARM one.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
     buildTypes {
-        debug { ndk { abiFilters += "x86_64" } }
         release {
             isMinifyEnabled = false
             // Replace with your own key before publishing to Google Play.

@@ -77,7 +77,7 @@ class TouchPlayer(private val service: AccessibilityService) {
             }
             abs(zoom) > 0.02 && mode != Mode.SCROLL -> {
                 val small = 170 * density
-                val large = min(height * 0.7f, 620 * density)
+                val large = min(width * 0.8f, 620 * density) // clear of the edges, where Android swipes back
                 val from = if (mode == Mode.ZOOM) pos else if (zoom > 0) small else large
                 val want = (from * exp(zoom)).toFloat()
                 val to = want.coerceIn(small * 0.6f, large)
@@ -105,12 +105,17 @@ class TouchPlayer(private val service: AccessibilityService) {
 
     private fun play(next: Mode, from: Float, to: Float, ms: Long, keep: Boolean) {
         val x = width / 2
-        val y = height / 2
-        fun line(y0: Float, y1: Float) = Path().apply {
-            moveTo(x, y0)
-            lineTo(x, y1)
+        fun line(x0: Float, y0: Float, x1: Float, y1: Float) = Path().apply {
+            moveTo(x0, y0)
+            lineTo(x1, y1)
         }
-        val paths = if (next == Mode.SCROLL) listOf(line(from, to)) else listOf(line(y - from / 2, y - to / 2), line(y + from / 2, y + to / 2))
+        val paths = if (next == Mode.SCROLL) {
+            listOf(line(x, from, x, to))
+        } else {
+            // Side by side, so both fingers land in the same part of an app that is split into rows.
+            val y = height * 0.6f
+            listOf(line(x - from / 2, y, x - to / 2, y), line(x + from / 2, y, x + to / 2, y))
+        }
         val old = strokes
         strokes = paths.mapIndexed { i, p -> old.getOrNull(i)?.continueStroke(p, 0, ms, keep) ?: StrokeDescription(p, 0, ms, keep) }
         val gesture = GestureDescription.Builder().apply { strokes.forEach { addStroke(it) } }.build()
