@@ -10,6 +10,7 @@ import android.os.SystemClock
 import android.view.Display
 import kotlin.math.abs
 import kotlin.math.exp
+import kotlin.math.ln
 import kotlin.math.min
 
 /**
@@ -85,11 +86,17 @@ class TouchPlayer(private val service: AccessibilityService) {
             abs(zoom) > 0.02 && mode != Mode.SCROLL -> {
                 val small = 170 * density
                 val large = min(width * 0.8f, 620 * density) // clear of the edges, where Android swipes back
-                val from = if (mode == Mode.ZOOM) pos else if (zoom > 0) small else large
-                val want = (from * exp(zoom)).toFloat()
+                if (mode != Mode.ZOOM) {
+                    // Apps ignore the first bit of a pinch until they are sure it is one, so it is extra.
+                    val start = if (zoom > 0) small else large
+                    return play(Mode.ZOOM, start, start + (if (zoom > 0) 20 else -20) * density, STEP, true)
+                }
+                val from = pos
+                // Small steps, or the app would miss the start of a sudden zoom.
+                val want = (from * exp(zoom.coerceIn(-0.2, 0.2))).toFloat()
                 val to = want.coerceIn(small * 0.6f, large)
                 if (abs(to - from) < 1f) return lift()
-                zoom = Math.log((want / to).toDouble())
+                zoom -= ln((to / from).toDouble())
                 play(Mode.ZOOM, from, to, STEP, true)
             }
             abs(scroll) > density && mode != Mode.ZOOM -> {
