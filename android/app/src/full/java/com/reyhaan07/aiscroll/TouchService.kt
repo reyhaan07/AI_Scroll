@@ -7,9 +7,8 @@ import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 
 /** Swipes and pinches the screen for the user, and shows the small hand view over other apps. */
-class TouchService : AccessibilityService() {
-    lateinit var player: TouchPlayer
-        private set
+class TouchService : AccessibilityService(), Touch {
+    private lateinit var player: TouchPlayer
     private var overlay: SkeletonView? = null
 
     override fun onServiceConnected() {
@@ -18,7 +17,11 @@ class TouchService : AccessibilityService() {
         Hub.onStateChange?.invoke()
     }
 
-    fun show(frame: Frame) {
+    override fun move(scrollDp: Double, zoomLog: Double) = player.move(scrollDp, zoomLog)
+    override fun fling(speed: Double) = player.fling(speed)
+    override fun stopFling() = player.stopFling()
+
+    override fun show(frame: Frame) {
         if (!Hub.control) return hide()
         val view = overlay ?: SkeletonView(this).also {
             val d = resources.displayMetrics.density
@@ -38,7 +41,7 @@ class TouchService : AccessibilityService() {
         view.show(frame)
     }
 
-    fun hide() {
+    override fun hide() {
         overlay?.let { getSystemService(WindowManager::class.java).removeView(it) }
         overlay = null
     }

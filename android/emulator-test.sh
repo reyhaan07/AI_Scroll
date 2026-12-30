@@ -2,7 +2,7 @@
 # Installs the app on a running emulator and runs AppTest, with the accessibility service turned on.
 set -euo pipefail
 cd "$(dirname "$0")"
-./gradlew --console=plain installDebug installDebugAndroidTest
+./gradlew --console=plain installFullDebug installFullDebugAndroidTest
 adb shell pm grant com.reyhaan07.aiscroll android.permission.CAMERA
 # Starting a test stops the app, which turns its accessibility service off, so turn it on while the test waits.
 (

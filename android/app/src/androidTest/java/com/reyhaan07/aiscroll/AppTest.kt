@@ -33,7 +33,7 @@ class AppTest {
     fun touchesScrollFlingAndZoom() {
         val until = SystemClock.uptimeMillis() + 60000
         while (Hub.touch == null && SystemClock.uptimeMillis() < until) SystemClock.sleep(200)
-        val player = onMain { Hub.touch!!.player }
+        val player = onMain { Hub.touch!! }
         val page = practice()
         // Emulators can be slow, so wait for the page to start moving and then to stand still.
         fun settle() {

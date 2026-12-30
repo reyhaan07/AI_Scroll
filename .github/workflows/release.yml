@@ -1,5 +1,5 @@
 name: Release Android app
-# Publishes the APK from a finished Build run. Started by hand only.
+# Publishes the APKs from a finished Build run. Started by hand only.
 on:
   workflow_dispatch:
     inputs:
@@ -24,12 +24,13 @@ jobs:
       - run: |
           test "$(gh run view "$RUN" --json conclusion -q .conclusion)" = success
           gh run download "$RUN" -n android
-          sha256sum AI-Scroll-android.apk
+          sha256sum ./*.apk
           cat > notes.md <<'NOTES'
-          Early test version for Android 8 or newer. Scroll and zoom with your hands, using the front camera. The video stays on the phone.
+          Early test versions for Android 8 or newer. Scroll and zoom with your hands, using the front camera. The video stays on the phone.
 
-          Download **AI-Scroll-android.apk** below, open it, and allow installing from your browser when Android asks. If the accessibility setting is restricted later, open App info for AI Scroll, tap the menu, and choose *Allow restricted settings*.
+          - **AI-Scroll-practice.apk** installs straight from your phone. It shows the live hand skeleton and scrolls and zooms its own practice page.
+          - **AI-Scroll-full.apk** also controls your other apps. Google Play Protect can block it when you open it on the phone, so install it from a computer. The README has the steps.
 
-          If a newer test version won't install over this one, uninstall this one first.
+          If a newer test version won't install over an older one, uninstall the older one first.
           NOTES
-          gh release create "$VERSION" AI-Scroll-android.apk --target "$(gh run view "$RUN" --json headSha -q .headSha)" --title "AI Scroll $VERSION" --notes-file notes.md
+          gh release create "$VERSION" ./*.apk --target "$(gh run view "$RUN" --json headSha -q .headSha)" --title "AI Scroll $VERSION" --notes-file notes.md

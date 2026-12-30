@@ -71,11 +71,20 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew --console=plain testReleaseUnitTest assembleRelease
+      - run: ./gradlew --console=plain testFullReleaseUnitTest assembleRelease
         working-directory: android
-      - run: cp android/app/build/outputs/apk/release/app-release.apk AI-Scroll-android.apk
+      - run: |
+          mkdir apks
+          cp android/app/build/outputs/apk/practice/release/*.apk apks/AI-Scroll-practice.apk
+          cp android/app/build/outputs/apk/full/release/*.apk apks/AI-Scroll-full.apk
+      - name: Check that only the full version has an accessibility service
+        run: |
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | tail -1)
+          for v in practice full; do "$AAPT" dump xmltree --file AndroidManifest.xml apks/AI-Scroll-$v.apk > $v.txt; "$AAPT" dump permissions apks/AI-Scroll-$v.apk; done
+          grep -q BIND_ACCESSIBILITY_SERVICE full.txt
+          ! grep -qi accessibility practice.txt
       - uses: actions/upload-artifact@v4
-        with: { name: android, path: AI-Scroll-android.apk }
+        with: { name: android, path: apks }
       - name: Allow the emulator to use KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

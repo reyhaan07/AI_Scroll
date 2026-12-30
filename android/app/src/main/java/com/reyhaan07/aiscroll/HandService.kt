@@ -114,7 +114,7 @@ class HandService : LifecycleService() {
 
     private fun show(bitmap: Bitmap, hands: List<HandInput>, t: Long) {
         // Other apps glide by themselves after a flick, so hand the flick over instead of imitating it.
-        engine.onFling = if (Hub.control && Hub.touch != null) { v -> Hub.touch?.player?.fling(v) } else null
+        engine.onFling = if (Hub.control && Hub.touch != null) { v -> Hub.touch?.fling(v) } else null
         val aspect = bitmap.width.toFloat() / bitmap.height
         val status = engine.update(t.toDouble(), aspect.toDouble(), hands)
         val frame = Frame(bitmap, hands, status, aspect)
@@ -124,7 +124,7 @@ class HandService : LifecycleService() {
 
     private fun move() {
         val o = engine.tick(SystemClock.uptimeMillis().toDouble())
-        val player = if (Hub.control) Hub.touch?.player else null
+        val player = if (Hub.control) Hub.touch else null
         if (player != null) {
             if (engine.glide == 0.0 && Math.abs(lastGlide) > 200) player.stopFling()
             player.move(o.scroll, o.zoom)

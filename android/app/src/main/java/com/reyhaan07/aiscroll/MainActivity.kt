@@ -49,6 +49,7 @@ class MainActivity : ComponentActivity() {
             else if (hasCamera()) HandService.start(this)
             else permission.launch(if (Build.VERSION.SDK_INT >= 33) arrayOf(Manifest.permission.CAMERA, Manifest.permission.POST_NOTIFICATIONS) else arrayOf(Manifest.permission.CAMERA))
         }
+        if (!BuildConfig.CONTROLS_APPS) control.visibility = View.INVISIBLE
         control.setOnClickListener {
             if (control.isChecked && Hub.touch == null) askForTouch()
             Hub.control = control.isChecked && Hub.touch != null

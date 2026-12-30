@@ -16,6 +16,21 @@ android {
         // MediaPipe has no x86 version. Recent x86 emulators can run the ARM one.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
+    buildFeatures { buildConfig = true }
+    // Google Play Protect blocks apps with an accessibility service when they are installed from a browser or
+    // file app. So there is also a version without it, which only moves its own practice page.
+    flavorDimensions += "reach"
+    productFlavors {
+        create("full") {
+            dimension = "reach"
+            buildConfigField("boolean", "CONTROLS_APPS", "true")
+        }
+        create("practice") {
+            dimension = "reach"
+            applicationIdSuffix = ".practice"
+            buildConfigField("boolean", "CONTROLS_APPS", "false")
+        }
+    }
     buildTypes {
         release {
             isMinifyEnabled = false

@@ -6,10 +6,19 @@ import android.graphics.Bitmap
 /** One processed camera picture. Touch only on the main thread. */
 class Frame(val image: Bitmap?, val hands: List<HandInput>, val status: Status, val aspect: Float)
 
+/** Something that can swipe and pinch other apps. Only the full version has one. */
+interface Touch {
+    fun move(scrollDp: Double, zoomLog: Double)
+    fun fling(speed: Double)
+    fun stopFling()
+    fun show(frame: Frame)
+    fun hide()
+}
+
 /** What the screen, the camera service and the touch service share. Main thread only. */
 object Hub {
     val options = EngineOptions()
-    var touch: TouchService? = null
+    var touch: Touch? = null
     var hands: HandService? = null
     var control = false
     var onFrame: ((Frame) -> Unit)? = null

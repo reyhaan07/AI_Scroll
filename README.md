@@ -24,7 +24,7 @@ By default the page follows your hand, as on a phone: hand up moves down the pag
 | --- | --- | --- |
 | Windows, Mac | Yes | Acts on the app under the mouse pointer. On a Mac, zoom uses Cmd + and Cmd −, which go to the app in front. |
 | Linux | Yes, on X11 | On Wayland only some apps can be controlled. |
-| Android 8 or newer | Yes | Needs its accessibility service turned on, so it can swipe and pinch for you. |
+| Android 8 or newer | Full version only | Needs its accessibility service turned on, so it can swipe and pinch for you. The practice version moves only its own page. |
 | iPhone, iPad | No | Apple does not let one app control another. The web version runs in Safari with its own practice page. |
 
 ## Get the apps
@@ -34,7 +34,18 @@ Every pull request and every change to `main` builds them. Open the latest run u
 The apps are not signed with a paid certificate yet, so the first start shows a warning:
 - **Windows:** choose *More info*, then *Run anyway*.
 - **Mac:** try to open the app once, then choose *Open Anyway* in System Settings > Privacy & Security. Allow the camera and Accessibility when asked.
-- **Android:** allow installing from your browser or file app. If the accessibility setting is restricted, open App info for AI Scroll, tap the menu, and choose *Allow restricted settings*.
+- **Android, practice version:** open `AI-Scroll-practice.apk` on the phone and allow installing from your browser or file app.
+- **Android, full version:** install it from a computer, as below.
+
+### Install the full Android version from a computer
+
+In some countries Google Play Protect blocks apps that have an accessibility service when they are opened from a browser or file app. [Google's page](https://developers.google.com/android/play-protect/warning-dev-guidance) explains this. The full version needs that service to control other apps.
+
+1. On the phone, open Settings > About phone and tap *Build number* seven times. Then turn on *USB debugging* in Developer options. Some phones also have *Install via USB*, which must be on.
+2. On the computer, download and unzip [Android platform tools](https://developer.android.com/tools/releases/platform-tools), and put `AI-Scroll-full.apk` in the same folder.
+3. Connect the phone with a USB cable and accept the question on its screen.
+4. Open a terminal in that folder and run `adb install AI-Scroll-full.apk` (on a Mac or in PowerShell, `./adb install AI-Scroll-full.apk`).
+5. Turn USB debugging off again when you are done.
 
 ## Run it from the code
 
